@@ -226,6 +226,12 @@
   .spot-imgs .a{left:0;top:0;width:68%;height:86%}
   .spot-imgs .b{right:0;bottom:0;width:48%;height:58%;border:8px solid var(--bg)}
   @media (max-width:980px){.spot-grid{grid-template-columns:1fr}.spot-imgs{height:520px}}
+  .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .fit-img{position:relative}
+  .fit-img img{width:100%;aspect-ratio:1122/1402;object-fit:cover;border-radius:28px;box-shadow:0 40px 70px -40px rgba(10,47,120,.6)}
+  .fit-img .chip{position:absolute;left:-18px;bottom:40px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(10,47,120,.5);font-size:13px;color:#5a6b8c;line-height:1.35}
+  .fit-img .chip strong{display:block;font-size:15px;color:var(--navy,#0a2f78)}
+  @media (max-width:980px){.fit-grid{grid-template-columns:1fr;gap:36px}.fit-img{order:-1}.fit-img .chip{left:14px;bottom:14px}}
   /* CAMPAIGN */
   .campaign{overflow:hidden;background:linear-gradient(180deg,var(--bg),#eaf5ff)}
   .strip{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -630,6 +636,25 @@
   </div>
 </section>
 
+<!-- FITNESS SPOTLIGHT -->
+<section class="fit">
+  <div class="wrap fit-grid">
+    <div>
+      <span class="eyebrow reveal">Type 2 · Alkaline drinking water</span>
+      <h2 class="title reveal d1">Refuel <em>after</em> every workout.</h2>
+      <p class="lead reveal d2">Fill your bottle with hydrogen-rich alkaline water before you head out — crisp, light and easy to drink after a hard session, straight from the SubWater tap.</p>
+      <div class="steps">
+        <div class="step reveal d2"><div class="n">1</div><div><h4>Choose Type 2</h4><p>Tap it on the touch display or in the app.</p></div></div>
+        <div class="step reveal d3"><div class="n">2</div><div><h4>Fill and go</h4><p>Take it to the gym, the field or the office.</p></div></div>
+      </div>
+    </div>
+    <div class="fit-img reveal">
+      <img src="p-gym.jpg" alt="Woman drinking water at the gym beside a SubWater purifier" loading="lazy" />
+      <div class="chip"><strong>Hydrogen-rich</strong>pH 8–8.5 alkaline water</div>
+    </div>
+  </div>
+</section>
+
 <!-- FEATURES -->
 <section id="features">
   <div class="wrap">
@@ -973,7 +998,7 @@
         <p class="slogan">Pio Pure, Jio Pure.</p>
       </div>
       <div><h5>Explore</h5><ul><li><a href="#science">How it works</a></li><li><a href="#ph">pH guide</a></li><li><a href="#features">Features</a></li><li><a href="#models">Installation</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h5>Support</h5><ul><li><a href="#contact">Book a demo</a></li><li><a href="https://wa.me/919115581488?text=Hi%20SubWater%2C%20I%20need%20a%20service%20visit." target="_blank" rel="noopener">Service request</a></li><li><a href="https://wa.me/919115581488?text=Hi%20SubWater%2C%20I%20need%20a%20filter%20replacement." target="_blank" rel="noopener">Filter replacement</a></li></ul></div>
+      <div><h5>Support</h5><ul><li><a href="#contact">Book a demo</a></li><li><a href="https://wa.me/919115581488?text=Hi%20SubWater%2C%20I%20need%20a%20service%20visit." target="_blank" rel="noopener">Service request</a></li><li><a href="https://wa.me/919115581488?text=Hi%20SubWater%2C%20I%20need%20a%20filter%20replacement." target="_blank" rel="noopener">Filter replacement</a></li><li><a href="policies.html">Policies</a></li></ul></div>
       <div><h5>Contact</h5><ul>
         <li><a href="tel:+919115581488">+91 91155 81488</a></li>
         <li><a href="https://wa.me/919115581488" target="_blank" rel="noopener">WhatsApp us</a></li>
@@ -985,7 +1010,7 @@
       <div class="office"><h5>Gurugram</h5><p>Business Tower 10C, Cyber Hub, Phase 2, Gurugram</p></div>
       <div class="office"><h5>Punjab</h5><p>104, SCO No. 33C, Chandigarh</p></div>
     </div>
-    <div class="copy"><span>© <span id="yr"></span> SubWater Purifier™. All rights reserved.</span><span>Pure · Safe · Healthy</span></div>
+    <div class="copy"><span>© <span id="yr"></span> SubWater Purifier™. All rights reserved.</span><span class="pol-links"><a href="policies.html#privacy">Privacy</a> · <a href="policies.html#terms">Terms</a> · <a href="policies.html#warranty">Warranty</a> · <a href="policies.html#refunds">Refunds</a></span></div>
   </div>
 </footer>
 
