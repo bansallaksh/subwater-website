@@ -128,7 +128,7 @@
   .step p{font-size:14.5px;color:var(--muted)}
 
   /* PH */
-  .ph{background:linear-gradient(180deg,#fff, #eef7ff);overflow:hidden}
+  .ph{background:linear-gradient(180deg,#fff, #eef7ff);overflow:hidden;overflow:clip}
   .ph-head{text-align:center;max-width:760px;margin:0 auto 60px}
   .ph-head .lead{margin-inline:auto}
   .ph-stage{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
@@ -162,6 +162,27 @@
   .screen-wrap{position:relative;width:100%;max-width:520px;margin:0 auto}
   .screen{position:relative;width:100%;border-radius:30px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(10,47,120,.6);border:1px solid var(--line)}
   .screen img{width:100%;height:auto}
+  .screen-inner{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tap-hint{display:none}
+  @media (max-width:760px){
+    .ph-head{margin-bottom:28px}
+    .ph-stage{gap:16px;align-items:start}
+    .screen-wrap{position:sticky;top:88px;z-index:5;max-width:none}
+    .screen{aspect-ratio:61/46;border-radius:20px;box-shadow:0 18px 30px -18px rgba(10,47,120,.55)}
+    .screen-inner{width:164%;margin-left:-31.2%;margin-top:-41%}
+    .hl{border-width:3px;border-radius:10px}
+    .ph .screen-wrap .ph-read{right:12px;top:-15px;bottom:auto;display:flex;align-items:baseline;gap:8px;padding:5px 14px;border-radius:999px}
+    .ph .screen-wrap .ph-read .k{margin:0;font-size:10px;letter-spacing:.14em}
+    .ph .screen-wrap .ph-read .v,.ph .screen-wrap .ph-read .v.word{font-size:26px!important;line-height:1}
+    .tap-hint{display:block;text-align:center;font-size:12px;font-weight:700;color:var(--muted);margin-top:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 0}
+    .ph-panel{padding:22px 20px}
+    .ph-panel h3{font-size:30px}
+    .ph-panel p{margin:8px 0 14px}
+    .ph-panel ul{gap:6px;margin-bottom:18px}
+    .types{grid-template-columns:repeat(3,1fr)!important;gap:8px}
+    .types button{padding:9px 10px;border-radius:12px}
+    .types button span{display:none}
+  }
   .hl{position:absolute;border-radius:14px;border:4px solid #fff;box-shadow:0 0 0 4px var(--phc,#2b8de8),0 0 30px 6px var(--phc,#2b8de8);transition:all .45s cubic-bezier(.2,.7,.2,1);animation:pulse 1.8s ease-in-out infinite}
   @keyframes pulse{50%{box-shadow:0 0 0 4px var(--phc,#2b8de8),0 0 12px 2px var(--phc,#2b8de8)}}
   .screen-wrap .ph-read{position:absolute;right:-10px;bottom:-26px;background:#fff;border-radius:22px;padding:14px 22px;border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(10,47,120,.5);min-width:0}
@@ -528,14 +549,17 @@
     <div class="ph-head">
       <span class="eyebrow reveal">Six types of water</span>
       <h2 class="title reveal d1">One tap. <em>Six</em> waters.</h2>
-      <p class="lead reveal d2">Pick a type to see what it's for. Every type comes from the same machine, at the touch of a button.</p>
+      <p class="lead reveal d2">Tap any water type on the screen to see what it's for. Every type comes from the same machine, at the touch of a button.</p>
     </div>
     <div class="ph-stage">
       <div class="screen-wrap reveal">
         <div class="screen">
-          <img src="screen.jpg" alt="SubWater touchscreen showing six water types: Alkaline 1, Alkaline 2, Alkaline 3, Purified Water, Beauty Water and High Acidic" loading="lazy" />
-          <span class="hl" id="hl"></span>
+          <div class="screen-inner" id="screenInner">
+            <img src="screen.jpg" alt="SubWater touchscreen showing six water types: Alkaline 1, Alkaline 2, Alkaline 3, Purified Water, Beauty Water and High Acidic" loading="lazy" />
+            <span class="hl" id="hl"></span>
+          </div>
         </div>
+        <p class="tap-hint">👆 Tap a water type on the screen</p>
         <div class="ph-read"><div class="k" id="phType">Type 2</div><div class="v" id="phVal">8–8.5</div><div class="k" id="phUnit">pH level</div></div>
       </div>
       <div class="ph-panel reveal d2" id="phPanel">
@@ -1019,6 +1043,18 @@
     document.querySelectorAll('#types button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
   }
   document.querySelectorAll('#types button').forEach(b => b.onclick = () => setType(+b.dataset.i));
+  // tap a tile on the touchscreen photo to choose that type
+  $('#screenInner').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+    let best = -1, bestD = 1e9;
+    hlPos.forEach((p, i) => {
+      const inside = x >= p[0] - 2 && x <= p[0] + p[2] + 2 && y >= p[1] - 2 && y <= p[1] + p[3] + 2;
+      const d = Math.hypot(x - (p[0] + p[2] / 2), y - (p[1] + p[3] / 2));
+      if (inside && d < bestD) { best = i; bestD = d; }
+    });
+    if (best >= 0) setType(best);
+  });
   setType(1);
 
   // lightbox
