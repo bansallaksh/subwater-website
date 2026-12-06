@@ -160,17 +160,30 @@
   .note{font-size:12px;color:#8a98b4;margin-top:22px;line-height:1.5}
 
   .screen-wrap{position:relative;width:100%;max-width:520px;margin:0 auto}
-  .screen{position:relative;width:100%;border-radius:30px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(10,47,120,.6);border:1px solid var(--line)}
-  .screen img{width:100%;height:auto}
-  .screen-inner{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .device{position:relative;width:100%;border-radius:30px;padding:9% 7% 8%;background:radial-gradient(130% 90% at 50% 0%,#30333a 0%,#17191d 55%,#0e0f12 100%);box-shadow:0 40px 70px -40px rgba(10,47,120,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+  .device::before{content:"";position:absolute;top:3.4%;left:5%;right:5%;height:2.6%;border-radius:99px;background:linear-gradient(90deg,#0a33b8,#3f8dff 50%,#0a33b8);box-shadow:0 0 18px 2px rgba(47,123,255,.75),0 0 3px #9cc4ff inset;animation:glow 3s ease-in-out infinite}
+  .bezel{border-radius:18px;padding:5.5%;background:linear-gradient(180deg,#2a2d33,#16181c);box-shadow:inset 0 0 0 2px #6a707a,inset 0 0 0 4px #1b1d21,inset 0 0 0 5px #3b3f46,0 10px 24px -12px rgba(0,0,0,.7)}
+  .lcd{container-type:inline-size;display:grid;grid-template-columns:repeat(3,1fr);column-gap:3.5%;row-gap:10px;padding:4.5% 4% 5%;border-radius:6px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px),linear-gradient(160deg,#e9f6ff,#cfe7fb);box-shadow:inset 0 0 0 3px #08090b,inset 0 3px 14px rgba(0,0,0,.28)}
+  .tile{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1.6cqi;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .tile .sq{width:100%;aspect-ratio:1.2/1;border-radius:3cqi;background:var(--c);display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);transition:transform .25s,box-shadow .35s}
+  .tile .sq svg{width:58%;height:auto}
+  .tile .lb{font-weight:800;font-size:4.3cqi;line-height:1.1;color:#16267a;white-space:nowrap}
+  .tile:hover .sq{transform:translateY(-2px)}
+  .tile:active .sq{transform:scale(.96)}
+  .tile.on .sq{box-shadow:0 0 0 .9cqi #fff,0 0 0 1.9cqi var(--c),0 0 5cqi 1cqi var(--c);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 .9cqi #fff,0 0 0 1.9cqi var(--c),0 0 2cqi 0 var(--c)}}
+  .tile:focus-visible{outline:none}.tile:focus-visible .lb{text-decoration:underline}
+  .lcd-status{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);align-items:baseline;font-weight:700;font-size:3.8cqi;color:#16267a;padding:.5cqi 0 1cqi}
+  .lcd-status span{text-align:center}.lcd-status b{font-size:5cqi;font-weight:800}
+  .lcd-status .tf{letter-spacing:.25em;font-weight:800}
   .tap-hint{display:none}
   @media (max-width:760px){
     .ph-head{margin-bottom:28px}
     .ph-stage{gap:16px;align-items:start}
     .screen-wrap{position:sticky;top:88px;z-index:5;max-width:none}
-    .screen{aspect-ratio:61/46;border-radius:20px;box-shadow:0 18px 30px -18px rgba(10,47,120,.55)}
-    .screen-inner{width:164%;margin-left:-31.2%;margin-top:-41%}
-    .hl{border-width:3px;border-radius:10px}
+    .device{border-radius:20px;padding:7% 4.5% 5%;box-shadow:0 18px 30px -18px rgba(10,47,120,.55)}
+    .bezel{border-radius:12px;padding:3.5%}
+    .lcd{row-gap:6px}
     .ph .screen-wrap .ph-read{right:12px;top:-15px;bottom:auto;display:flex;align-items:baseline;gap:8px;padding:5px 14px;border-radius:999px}
     .ph .screen-wrap .ph-read .k{margin:0;font-size:10px;letter-spacing:.14em}
     .ph .screen-wrap .ph-read .v,.ph .screen-wrap .ph-read .v.word{font-size:26px!important;line-height:1}
@@ -183,9 +196,7 @@
     .types button{padding:9px 10px;border-radius:12px}
     .types button span{display:none}
   }
-  .hl{position:absolute;border-radius:14px;border:4px solid #fff;box-shadow:0 0 0 4px var(--phc,#2b8de8),0 0 30px 6px var(--phc,#2b8de8);transition:all .45s cubic-bezier(.2,.7,.2,1);animation:pulse 1.8s ease-in-out infinite}
-  @keyframes pulse{50%{box-shadow:0 0 0 4px var(--phc,#2b8de8),0 0 12px 2px var(--phc,#2b8de8)}}
-  .screen-wrap .ph-read{position:absolute;right:-10px;bottom:-26px;background:#fff;border-radius:22px;padding:14px 22px;border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(10,47,120,.5);min-width:0}
+  .screen-wrap .ph-read{position:absolute;right:-18px;top:-30px;bottom:auto;background:#fff;border-radius:22px;padding:14px 22px;border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(10,47,120,.5);min-width:0}
   .screen-wrap .ph-read .v{font-size:56px}
   .screen-wrap .ph-read .v.word{font-size:46px}
   .screen-wrap .ph-read .k{margin:2px 0}
@@ -553,10 +564,17 @@
     </div>
     <div class="ph-stage">
       <div class="screen-wrap reveal">
-        <div class="screen">
-          <div class="screen-inner" id="screenInner">
-            <img src="screen.jpg" alt="SubWater touchscreen showing six water types: Alkaline 1, Alkaline 2, Alkaline 3, Purified Water, Beauty Water and High Acidic" loading="lazy" />
-            <span class="hl" id="hl"></span>
+        <div class="screen device" role="group" aria-label="SubWater touchscreen: tap a water type">
+          <div class="bezel">
+            <div class="lcd" id="lcd">
+              <button class="tile" data-i="0" style="--c:#1f9de0" aria-label="Alkaline 1"><span class="sq"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M13 7h22l-3.2 34H16.2z"/><path d="M14.6 18.5h18.8l-2.3 20.5H16.9z" fill="#fff" fill-opacity=".92" stroke="none"/></svg></span><span class="lb">Alkaline 1</span></button>
+              <button class="tile" data-i="1" style="--c:#1b3fd4" aria-label="Alkaline 2"><span class="sq"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M13 7h22l-3.2 34H16.2z"/><path d="M14.6 18.5h18.8l-2.3 20.5H16.9z" fill="#fff" fill-opacity=".92" stroke="none"/></svg></span><span class="lb">Alkaline 2</span></button>
+              <button class="tile" data-i="2" style="--c:#4a2aa6" aria-label="Alkaline 3"><span class="sq"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h22M31 5v4M27 11v2M31 12v2M35 11v2"/><circle cx="18" cy="24" r="5"/><circle cx="27" cy="22" r="5.5"/><path d="M33 27c0-6 3.5-9.5 9-9.5-.5 5.5-3.5 9-9 9.5zM37 21l-3 5"/><path d="M6 28h36c-1.5 9-8.5 14-18 14S7.5 37 6 28z"/><path d="M15 33h.01M20 35h.01M25 35h.01M30 33h.01M19 39h.01M24 40h.01M29 39h.01" stroke-width="2.6"/></svg></span><span class="lb">Alkaline 3</span></button>
+              <div class="lcd-status"><span>TDS : <b>52</b></span><span>LITRES : <b>28</b></span><span class="tf">TANKFULL</span></div>
+              <button class="tile" data-i="3" style="--c:#3cc51c" aria-label="Purified Water"><span class="sq"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M24 5c6.5 9.5 10 14.8 10 19.5a10 10 0 0 1-20 0C14 19.8 17.5 14.5 24 5z" fill="#fff" stroke="none"/><path d="M19.5 24.5a4.5 4.5 0 0 0 3 4.5" stroke="#3cc51c"/><ellipse cx="24" cy="38" rx="17" ry="5.5"/><ellipse cx="24" cy="37.5" rx="10" ry="2.8"/></svg></span><span class="lb">Purified Water</span></button>
+              <button class="tile" data-i="4" style="--c:#ead61c" aria-label="Beauty Water"><span class="sq"><svg viewBox="0 0 48 48" fill="none" stroke="#24305c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="9.5" r="3.6"/><path d="M15.5 21c0-5.5 3.8-9 8.5-9s8.5 3.5 8.5 9v3c0 5.5-3.8 9.5-8.5 9.5S15.5 29.5 15.5 24z"/><path d="M19 22q2 1.6 4 0M25 22q2 1.6 4 0M21.5 27.5q2.5 1.8 5 0"/><path d="M15.5 34c-2.5-2-4-5.5-4-10.5l1-4.5M32.5 34c2.5-2 4-5.5 4-10.5l-1-4.5"/><path d="M9 45c1.5-6 6-9.5 15-9.5s13.5 3.5 15 9.5"/></svg></span><span class="lb">Beauty Water</span></button>
+              <button class="tile" data-i="5" style="--c:#f26a1b" aria-label="High Acidic"><span class="sq"><svg viewBox="0 0 48 48" fill="none" stroke="#24305c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a14 14 0 0 1 20 8M24 9a18 18 0 0 1 21 13"/><path d="M23 44c-6-1.5-9.5-6-9.5-12v-8.5c0-1.6 2.8-1.6 2.8 0v6M16.3 29V17c0-1.6 2.8-1.6 2.8 0v10M19.1 27V14.5c0-1.6 2.8-1.6 2.8 0V27M21.9 27V16.5c0-1.6 2.8-1.6 2.8 0V30c2-2.6 5.6-3.4 6.8-1.6l-4.5 8.5C25.5 40.6 25 43 23 44z"/><path d="M6.5 13l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6L1.5 18l3.6-1.4zM9.5 29l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#24305c" stroke="none"/></svg></span><span class="lb">High Acidic</span></button>
+            </div>
           </div>
         </div>
         <p class="tap-hint">👆 Tap a water type on the screen</p>
@@ -1022,8 +1040,6 @@
     { type: 'Type 5', val: 'Acidic', unit: 'mildly acidic', screen: '6.0', color: '#f5a23c', fill: 56, badge: 'Beauty water', title: 'Beauty water for face wash', desc: 'Mildly acidic water close to the skin\'s natural balance — use it as a gentle face wash or rinse.', list: ['Face wash', 'Hair rinse', 'Not for drinking'] },
     { type: 'Type 6', val: 'Acidic', unit: 'highly acidic', screen: '3.5', color: '#f26b4f', fill: 48, badge: 'Cleaning', title: 'Cleaning water for slabs', desc: 'Highly acidic water for wiping kitchen slabs and counters — cleaning without harsh chemicals.', list: ['Kitchen slabs & counters', 'Cutting boards', 'Not for drinking'] },
   ];
-  // highlight boxes over the real touchscreen photo (left, top, width, height in %)
-  const hlPos = [[19.9,26.8,18.8,19.3],[39.7,27.1,18.2,19.3],[59.4,27.2,18.5,19.0],[19.9,51.8,19.5,18.0],[39.4,51.9,18.8,17.7],[59.1,51.7,18.6,17.9]];
   const labels = ['TYPE 1 · ALKALINE', 'TYPE 2 · ALKALINE', 'TYPE 3 · VEGETABLES', 'TYPE 4 · NEUTRAL', 'TYPE 5 · BEAUTY', 'TYPE 6 · CLEANING'];
   function setType(i) {
     const d = data[i];
@@ -1036,25 +1052,12 @@
     $('#phDesc').textContent = d.desc;
     $('#phList').innerHTML = d.list.map(l => `<li>${l}</li>`).join('');
     $('#phPanel').style.setProperty('--phc', d.color);
-    const r = hlPos[i], hl = $('#hl');
-    hl.style.left = r[0] + '%'; hl.style.top = r[1] + '%'; hl.style.width = r[2] + '%'; hl.style.height = r[3] + '%';
-    hl.style.setProperty('--phc', d.color);
+    document.querySelectorAll('#lcd .tile').forEach(t => { const on = +t.dataset.i === i; t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); });
     $('#phVal').style.color = d.color;
     document.querySelectorAll('#types button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
   }
   document.querySelectorAll('#types button').forEach(b => b.onclick = () => setType(+b.dataset.i));
-  // tap a tile on the touchscreen photo to choose that type
-  $('#screenInner').addEventListener('click', e => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
-    let best = -1, bestD = 1e9;
-    hlPos.forEach((p, i) => {
-      const inside = x >= p[0] - 2 && x <= p[0] + p[2] + 2 && y >= p[1] - 2 && y <= p[1] + p[3] + 2;
-      const d = Math.hypot(x - (p[0] + p[2] / 2), y - (p[1] + p[3] / 2));
-      if (inside && d < bestD) { best = i; bestD = d; }
-    });
-    if (best >= 0) setType(best);
-  });
+  document.querySelectorAll('#lcd .tile').forEach(t => t.onclick = () => setType(+t.dataset.i));
   setType(1);
 
   // lightbox
